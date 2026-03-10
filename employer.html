@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ish Beruvchi — Tirikchilik.com</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.emp-hero { padding:72px 0 60px; position:relative; z-index:1; }
+.emp-hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+.features-list { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
+.pricing-sec { padding:60px 0; position:relative; z-index:1; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:48px 0; position:relative; z-index:1; }
+.stat-mini { text-align:center; padding:22px 16px; background:var(--card); border:1px solid var(--border); border-radius:14px; }
+.stat-mini-num { font-family:'Sora',sans-serif; font-weight:800; font-size:1.7rem; letter-spacing:-1px; color:var(--emerald); }
+.stat-mini-lbl { font-size:0.78rem; color:var(--gray); margin-top:4px; }
+.how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:32px; }
+.how-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; transition:all 0.3s; }
+.how-card:hover { border-color:rgba(16,185,129,0.25); transform:translateY(-2px); }
+.how-num { font-family:'Sora',sans-serif; font-weight:800; font-size:2rem; letter-spacing:-2px; color:rgba(16,185,129,0.2); margin-bottom:14px; }
+.how-icon { color:var(--emerald); margin-bottom:12px; }
+.how-title { font-family:'Sora',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:8px; }
+.how-desc { font-size:0.8rem; color:var(--gray); line-height:1.6; }
+@media(max-width:768px){
+  .emp-hero-grid,.pricing-grid,.stats-row,.how-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="topbar-root"></div>
+<div id="nav-root"></div>
+
+<!-- HERO -->
+<section class="emp-hero">
+  <div class="container">
+    <div class="emp-hero-grid">
+      <div>
+        <div class="hero-badge" data-t="emp_badge"></div>
+        <h1 class="hero-title anim">
+          <span data-t="emp_title1"></span><br>
+          <span class="acc" data-t="emp_title2"></span>
+        </h1>
+        <p class="hero-sub anim anim-1" data-t="emp_sub"></p>
+        <button class="btn-yellow anim anim-2" onclick="document.getElementById('postForm').scrollIntoView({behavior:'smooth'})">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-t="emp_post_btn"></span>
+        </button>
+
+        <div class="features-list anim anim-3" id="featuresList"></div>
+      </div>
+
+      <!-- POST FORM -->
+      <div id="postForm">
+        <div class="form-card">
+          <div class="form-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span data-t="post_form_title"></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-t="lbl_position"></label>
+              <input type="text" id="jobTitle" data-ph="ph_position">
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_field"></label>
+              <select id="jobField"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-t="lbl_salary"></label>
+              <input type="text" id="jobSalary" data-ph="ph_salary">
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_city"></label>
+              <select id="jobCity"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-t="lbl_type"></label>
+              <select id="jobType"></select>
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_exp"></label>
+              <select id="jobExp"></select>
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label data-t="lbl_desc"></label>
+              <textarea id="jobDesc" rows="4" data-ph="ph_desc"></textarea>
+            </div>
+          </div>
+          <button class="submit-btn" onclick="postJob()">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-t="post_btn"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS ROW -->
+<div class="container">
+  <div class="stats-row" id="empStats"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="sec">
+  <div class="container">
+    <p class="sec-tag">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span id="howTag"></span>
+    </p>
+    <h2 class="sec-title" id="howTitle"></h2>
+    <div class="how-grid" id="howGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section class="pricing-sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span data-t="pricing_tag"></span>
+        </p>
+        <h2 class="sec-title" data-t="pricing_title"></h2>
+      </div>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"></div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<div id="modals-root"></div>
+
+<script src="lang.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+function applyTranslations() {
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.t];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.ph];
+    if (v !== undefined) el.placeholder = v;
+  });
+  populateFormSelects();
+  renderFeatures();
+  renderEmpStats();
+  renderHowItWorks();
+  renderPricing();
+}
+
+function populateFormSelects() {
+  const L = getLang();
+  const T = TRANSLATIONS[L];
+  document.getElementById('jobField').innerHTML = T.fields.map(f=>`<option>${f}</option>`).join('');
+  document.getElementById('jobCity').innerHTML = T.cities.map(c=>`<option>${c}</option>`).join('');
+  document.getElementById('jobType').innerHTML = T.job_types.map(t=>`<option>${t}</option>`).join('');
+  document.getElementById('jobExp').innerHTML = T.exp_levels.map(e=>`<option>${e}</option>`).join('');
+}
+
+function renderFeatures() {
+  const L = getLang();
+  const T = TRANSLATIONS[L];
+  const features = [
+    { key:'feat1', icon: ICONS.lightning },
+    { key:'feat2', icon: ICONS.brain },
+    { key:'feat3', icon: ICONS.chart },
+  ];
+  document.getElementById('featuresList').innerHTML = features.map(f => `
+    <div class="feat-item">
+      <div class="feat-icon-wrap">${f.icon}</div>
+      <div>
+        <div class="feat-title">${T[f.key+'_t']}</div>
+        <div class="feat-desc">${T[f.key+'_d']}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderEmpStats() {
+  const L = getLang();
+  const items = [
+    { num:'120K+', lbl:{uz:'Faol nomzod',ru:'Активных соискателей',en:'Active candidates'} },
+    { num:'3,800+', lbl:{uz:'Kompaniyalar',ru:'Компаний',en:'Companies'} },
+    { num:'14,200+', lbl:{uz:'Joylashtirilgan vakansiya',ru:'Опубликовано вакансий',en:'Jobs posted'} },
+    { num:'24 soat', lbl:{uz:'O\'rtacha javob',ru:'Среднее время отклика',en:'Avg. response'} },
+  ];
+  document.getElementById('empStats').innerHTML = items.map(i=>`
+    <div class="stat-mini">
+      <div class="stat-mini-num">${i.num}</div>
+      <div class="stat-mini-lbl">${i.lbl[L]}</div>
+    </div>`).join('');
+}
+
+function renderHowItWorks() {
+  const L = getLang();
+  const data = {
+    uz:{ tag:'Qanday ishlaydi', title:'Vakansiya Joylash Jarayoni', steps:[
+      {title:'Hisob yarating',desc:"Bepul ro'yxatdan o'ting va kompaniya profilingizni to'ldiring",icon:ICONS.user},
+      {title:'Vakansiya qo\'shing',desc:"Lavozim, ish haqi va talablarni kiriting. 5 daqiqa yetarli",icon:ICONS.plus},
+      {title:'Nomzodlar oling',desc:"AI filtri mos nomzodlarni avtomatik tavsiya qiladi",icon:ICONS.brain},
+    ]},
+    ru:{ tag:'Как это работает', title:'Процесс Публикации Вакансии', steps:[
+      {title:'Создайте аккаунт',desc:'Зарегистрируйтесь бесплатно и заполните профиль компании',icon:ICONS.user},
+      {title:'Добавьте вакансию',desc:'Введите должность, зарплату и требования. Займёт 5 минут',icon:ICONS.plus},
+      {title:'Получите кандидатов',desc:'AI-фильтр автоматически подберёт подходящих кандидатов',icon:ICONS.brain},
+    ]},
+    en:{ tag:'How it works', title:'The Job Posting Process', steps:[
+      {title:'Create an account',desc:'Register for free and fill out your company profile',icon:ICONS.user},
+      {title:'Add a vacancy',desc:'Enter the position, salary and requirements. Takes 5 minutes',icon:ICONS.plus},
+      {title:'Get candidates',desc:'The AI filter automatically recommends suitable candidates',icon:ICONS.brain},
+    ]},
+  };
+  const d = data[L];
+  document.getElementById('howTag').textContent = d.tag;
+  document.getElementById('howTitle').textContent = d.title;
+  document.getElementById('howGrid').innerHTML = d.steps.map((s,i) => `
+    <div class="how-card">
+      <div class="how-num">0${i+1}</div>
+      <div class="how-icon">${s.icon}</div>
+      <div class="how-title">${s.title}</div>
+      <div class="how-desc">${s.desc}</div>
+    </div>`).join('');
+}
+
+function renderPricing() {
+  const L = getLang();
+  const T = TRANSLATIONS[L];
+  const plans = [
+    { name:T.plan_free, price:T.plan_free_price, per:T.plan_free_per, desc:T.plan_free_desc, features:T.plan_free_f, btn:T.plan_start, type:'s', featured:false },
+    { name:T.plan_pro,  price:T.plan_pro_price,  per:T.plan_pro_per,  desc:T.plan_pro_desc,  features:T.plan_pro_f,  btn:T.plan_get,   type:'p', featured:true,  badge:T.plan_pro_badge },
+    { name:T.plan_corp, price:T.plan_corp_price, per:T.plan_corp_per, desc:T.plan_corp_desc, features:T.plan_corp_f, btn:T.plan_contact, type:'s', featured:false },
+  ];
+  document.getElementById('pricingGrid').innerHTML = plans.map(p => `
+    <div class="price-card${p.featured?' featured':''}">
+      ${p.badge ? `<div class="plan-badge">${p.badge}</div>` : ''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">${p.price} <span>${p.per}</span></div>
+      <div class="plan-desc">${p.desc}</div>
+      <ul class="plan-features">
+        ${p.features.map(f=>`<li>${ICONS.check} ${f}</li>`).join('')}
+      </ul>
+      <button class="plan-btn plan-btn-${p.type}" onclick="openModal('register')">${p.btn}</button>
+    </div>`).join('');
+}
+
+function postJob() {
+  const title = document.getElementById('jobTitle').value.trim();
+  if (!title) {
+    document.getElementById('jobTitle').focus();
+    return;
+  }
+  showToast(t('toast_posted'));
+  document.getElementById('jobTitle').value = '';
+  document.getElementById('jobDesc').value = '';
+  document.getElementById('jobSalary').value = '';
+}
+
+document.getElementById('topbar-root').innerHTML = renderTopbar();
+document.getElementById('nav-root').innerHTML = renderNav('employer');
+document.getElementById('footer-root').innerHTML = renderFooter();
+document.getElementById('modals-root').innerHTML = renderModals();
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLang(); applyTranslations();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirikchilik.com — Ish Topish Platformasi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="topbar-root"></div>
+<div id="nav-root"></div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="grid-hero">
+      <div>
+        <div class="hero-badge" data-t="hero_badge"></div>
+        <h1 class="hero-title anim">
+          <span data-t="hero_title1"></span><br>
+          <span class="acc" data-t="hero_title2"></span>
+        </h1>
+        <p class="hero-sub anim anim-1" data-t="hero_sub"></p>
+        <div class="search-bar anim anim-2">
+          <div class="sf">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <input type="text" id="heroJob" data-ph="search_ph1">
+          </div>
+          <div class="sf">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <input type="text" id="heroCity" data-ph="search_ph2">
+          </div>
+          <button class="search-submit" onclick="doHeroSearch()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span data-t="search_btn"></span>
+          </button>
+        </div>
+        <div class="hero-tags anim anim-3">
+          <span style="font-size:0.75rem;color:var(--gray);" data-t="popular"></span>
+          <span class="hero-tag" onclick="quickSearch('Dasturchi')">💻 <span class="ht-lbl-it"></span></span>
+          <span class="hero-tag" onclick="quickSearch('Hisobchi')">📊 <span class="ht-lbl-acc"></span></span>
+          <span class="hero-tag" onclick="quickSearch('SMM')">📱 SMM</span>
+          <span class="hero-tag" onclick="quickSearch('Muhandis')">🏗️ <span class="ht-lbl-eng"></span></span>
+          <span class="hero-tag" onclick="quickSearch('Shifokor')">🩺 <span class="ht-lbl-doc"></span></span>
+        </div>
+      </div>
+      <div class="anim anim-2">
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── JOBS ── -->
+<section class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-t="jobs_tag"></span>
+        </p>
+        <h2 class="sec-title" data-t="jobs_title"></h2>
+      </div>
+      <a href="jobs.html" class="view-all" data-t="view_all"></a>
+    </div>
+    <div class="grid-3" id="jobsGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── COMPANIES ── -->
+<section class="sec" id="companies">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M2 22h20"/></svg>
+          <span data-t="cos_tag"></span>
+        </p>
+        <h2 class="sec-title" data-t="cos_title"></h2>
+      </div>
+      <a href="#" class="view-all" data-t="view_all"></a>
+    </div>
+    <div class="grid-3" id="companiesGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CATEGORIES ── -->
+<section class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-t="cat_tag"></span>
+        </p>
+        <h2 class="sec-title" data-t="cat_title"></h2>
+      </div>
+    </div>
+    <div class="grid-4" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CTA ── -->
+<section class="sec">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-content">
+        <p class="cta-eyebrow">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-t="cta_eyebrow"></span>
+        </p>
+        <h2 class="cta-title" data-t="cta_title"></h2>
+        <p class="cta-desc" data-t="cta_desc"></p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-yellow" onclick="location.href='worker.html'">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span data-t="cta_btn"></span>
+        </button>
+        <p class="cta-note" data-t="cta_note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST ── -->
+<div class="trust-sec">
+  <div class="container">
+    <p class="trust-lbl" id="trustLbl"></p>
+    <div class="trust-logos">
+      <span class="trust-logo">Uzinfocom</span>
+      <span class="trust-logo">HUMO</span>
+      <span class="trust-logo">Payme</span>
+      <span class="trust-logo">Artel</span>
+      <span class="trust-logo">Click</span>
+      <span class="trust-logo">Kapitalbank</span>
+      <span class="trust-logo">Beeline UZ</span>
+      <span class="trust-logo">UzAuto</span>
+    </div>
+  </div>
+</div>
+
+<div id="footer-root"></div>
+<div id="modals-root"></div>
+
+<script src="lang.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const CAT_ICONS = [
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M5 20V8l7-5 7 5v12M9 20v-5h6v5"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/><circle cx="9" cy="20" r="1"/><circle cx="20" cy="20" r="1"/></svg>`,
+  `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+];
+
+const HT_LABELS = {
+  uz: ['Dasturchi','Hisobchi','Muhandis','Shifokor'],
+  ru: ['Программист','Бухгалтер','Инженер','Врач'],
+  en: ['Developer','Accountant','Engineer','Doctor'],
+};
+
+function applyTranslations() {
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.t];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.ph];
+    if (v !== undefined) el.placeholder = v;
+  });
+
+  // Hero tags custom labels
+  const hl = HT_LABELS[getLang()];
+  const tags = document.querySelectorAll('.ht-lbl-it,.ht-lbl-acc,.ht-lbl-eng,.ht-lbl-doc');
+  ['.ht-lbl-it','.ht-lbl-acc','.ht-lbl-eng','.ht-lbl-doc'].forEach((sel,i) => {
+    document.querySelectorAll(sel).forEach(el => el.textContent = hl[i]);
+  });
+
+  const trustLabels = { uz:'O\'zbekistonning yetakchi kompaniyalari ishonadi', ru:'Доверяют ведущие компании Узбекистана', en:'Trusted by leading companies in Uzbekistan' };
+  const tl = document.getElementById('trustLbl');
+  if (tl) tl.textContent = trustLabels[getLang()];
+
+  renderAll();
+}
+
+function renderStats() {
+  const L = getLang();
+  const stats = [
+    { num: TRANSLATIONS[L].stat1_num, lbl: TRANSLATIONS[L].stat1_lbl, hl: true,
+      icon:`<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>` },
+    { num: TRANSLATIONS[L].stat2_num, lbl: TRANSLATIONS[L].stat2_lbl, hl: false,
+      icon:`<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M2 22h20"/></svg>` },
+    { num: TRANSLATIONS[L].stat3_num, lbl: TRANSLATIONS[L].stat3_lbl, hl: false,
+      icon:`<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>` },
+    { num: TRANSLATIONS[L].stat4_num, lbl: TRANSLATIONS[L].stat4_lbl, hl: true,
+      icon:`<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>` },
+  ];
+  document.getElementById('statsGrid').innerHTML = stats.map(s => `
+    <div class="stat-card${s.hl?' hl':''}">
+      <div class="stat-icon">${s.icon}</div>
+      <div class="stat-num">${s.num}</div>
+      <div class="stat-lbl">${s.lbl}</div>
+    </div>`).join('');
+}
+
+function renderAll() {
+  renderStats();
+  document.getElementById('jobsGrid').innerHTML = JOBS.slice(0,6).map(renderJobCard).join('');
+  document.getElementById('companiesGrid').innerHTML = COMPANIES.slice(0,3).map(renderCompanyCard).join('');
+  const cats = TRANSLATIONS[getLang()].cats;
+  document.getElementById('categoriesGrid').innerHTML = cats.map((cat,i) => `
+    <div class="cat-card" onclick="location.href='jobs.html?field=${encodeURIComponent(cat[0])}'">
+      <div class="cat-icon">${CAT_ICONS[i]}</div>
+      <div class="cat-name">${cat[0]}</div>
+      <div class="cat-cnt">${cat[1]}</div>
+    </div>`).join('');
+  // Re-apply badge texts
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.t];
+    if (v !== undefined) el.textContent = v;
+  });
+}
+
+function doHeroSearch() {
+  const job = document.getElementById('heroJob').value.trim();
+  const city = document.getElementById('heroCity').value.trim();
+  location.href = `jobs.html?q=${encodeURIComponent(job)}&city=${encodeURIComponent(city)}`;
+}
+
+function quickSearch(term) {
+  location.href = `jobs.html?q=${encodeURIComponent(term)}`;
+}
+
+// Inject layout
+document.getElementById('topbar-root').innerHTML = renderTopbar();
+document.getElementById('nav-root').innerHTML = renderNav('home');
+document.getElementById('footer-root').innerHTML = renderFooter();
+document.getElementById('modals-root').innerHTML = renderModals();
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLang(); applyTranslations();
+});
+</script>
+</body>
+</html>

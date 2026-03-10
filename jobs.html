@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vacancies — Tirikchilik.com</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.jobs-layout { display: grid; grid-template-columns: 280px 1fr; gap: 28px; padding: 48px 0; position: relative; z-index:1; }
+.sidebar { display: flex; flex-direction: column; gap: 18px; }
+.sidebar-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+.sidebar-title { font-family:'Sora',sans-serif; font-weight:700; font-size:0.92rem; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.sidebar-title svg { color: var(--emerald); }
+.filter-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.filter-label { font-size:0.75rem; font-weight:600; color:var(--gray); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
+.filter-select { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius:9px; padding:9px 14px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; cursor:pointer; width:100%; transition:border-color 0.2s; }
+.filter-select:focus { border-color: rgba(16,185,129,0.35); }
+.filter-select option { background: var(--navy-mid); }
+.salary-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.salary-input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius:9px; padding:9px 12px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%; transition:border-color 0.2s; }
+.salary-input:focus { border-color: rgba(16,185,129,0.35); }
+.salary-input::placeholder { color: rgba(255,255,255,0.25); }
+.apply-filter-btn { width:100%; background:var(--emerald); color:var(--navy); font-family:'Sora',sans-serif; font-weight:700; font-size:0.85rem; padding:12px; border-radius:10px; border:none; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:4px; }
+.apply-filter-btn:hover { background:var(--emerald-d); }
+.clear-filter-btn { width:100%; background:transparent; color:var(--gray); font-size:0.82rem; padding:8px; border-radius:10px; border:1px solid var(--border); cursor:pointer; transition:all 0.2s; font-family:'DM Sans',sans-serif; margin-top:8px; }
+.clear-filter-btn:hover { color:var(--white); border-color:rgba(255,255,255,0.2); }
+.jobs-main {}
+.jobs-toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+.jobs-count-txt { font-size:0.88rem; color:var(--gray); }
+.jobs-count-txt strong { color:var(--white); }
+.sort-select { background: var(--card); border: 1px solid var(--border); border-radius:9px; padding:8px 14px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; cursor:pointer; }
+.sort-select option { background:var(--navy-mid); }
+.jobs-list { display:flex; flex-direction:column; gap:16px; }
+.job-card-h { background: var(--card); border: 1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; align-items:center; gap:18px; cursor:pointer; transition:all 0.3s; }
+.job-card-h:hover { border-color: rgba(16,185,129,0.3); transform:translateX(3px); box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+.jch-logo { width:52px; height:52px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.jch-logo svg { width:24px; height:24px; }
+.jch-body { flex:1; min-width:0; }
+.jch-title { font-family:'Sora',sans-serif; font-weight:700; font-size:0.98rem; margin-bottom:4px; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.jch-meta { font-size:0.82rem; color:var(--gray); margin-bottom:10px; }
+.jch-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.jch-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex-shrink:0; }
+.jch-salary { font-family:'Sora',sans-serif; font-weight:700; font-size:0.9rem; color:var(--yellow); white-space:nowrap; }
+.jch-loc { font-size:0.78rem; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.pagination { display:flex; justify-content:center; gap:8px; margin-top:36px; }
+.page-btn { width:38px; height:38px; background:var(--card); border:1px solid var(--border); border-radius:9px; color:var(--white); font-size:0.85rem; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; }
+.page-btn:hover, .page-btn.active { background:var(--emerald); color:var(--navy); border-color:var(--emerald); font-weight:700; }
+.search-hero { background:var(--navy-mid); border-bottom:1px solid var(--border); padding:32px 0; position:relative; z-index:1; }
+.search-hero-inner { display:flex; flex-direction:column; gap:12px; }
+.sh-title { font-family:'Sora',sans-serif; font-weight:800; font-size:1.6rem; letter-spacing:-1px; }
+.sh-sub { font-size:0.9rem; color:rgba(255,255,255,0.5); }
+@media(max-width:768px){
+  .jobs-layout { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .job-card-h { flex-wrap:wrap; }
+  .jch-right { flex-direction:row; align-items:center; width:100%; justify-content:space-between; }
+}
+</style>
+</head>
+<body>
+
+<div id="topbar-root"></div>
+<div id="nav-root"></div>
+
+<!-- Search hero -->
+<div class="search-hero">
+  <div class="container">
+    <div class="search-hero-inner">
+      <h1 class="sh-title" data-t="jobs_page_title"></h1>
+      <p class="sh-sub" data-t="jobs_page_sub"></p>
+      <div class="search-bar" style="max-width:720px;">
+        <div class="sf">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <input type="text" id="jobSearch" data-ph="search_ph1">
+        </div>
+        <div class="sf">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <input type="text" id="citySearch" data-ph="search_ph2">
+        </div>
+        <button class="search-submit" onclick="filterJobs()">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span data-t="search_btn"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="jobs-layout">
+    <!-- SIDEBAR FILTERS -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+          Filtrlar
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label" data-t="lbl_field"></div>
+          <select class="filter-select" id="filterField" onchange="filterJobs()">
+            <option value="" data-t="filter_all"></option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label" data-t="lbl_city"></div>
+          <select class="filter-select" id="filterCity" onchange="filterJobs()">
+            <option value="" data-t="filter_city_all"></option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label" data-t="lbl_type"></div>
+          <select class="filter-select" id="filterType" onchange="filterJobs()">
+            <option value="" data-t="filter_type_all"></option>
+            <option value="full" data-t="filter_type_full"></option>
+            <option value="part" data-t="filter_type_part"></option>
+            <option value="remote" data-t="filter_type_remote"></option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label" data-t="lbl_exp"></div>
+          <select class="filter-select" id="filterExp" onchange="filterJobs()">
+            <option value="" data-t="filter_exp_all"></option>
+            <option value="0" data-t="filter_exp_0"></option>
+            <option value="1" data-t="filter_exp_1"></option>
+            <option value="3" data-t="filter_exp_3"></option>
+            <option value="5" data-t="filter_exp_5"></option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Ish haqi (USD/oy)</div>
+          <div class="salary-row">
+            <input type="number" class="salary-input" id="salMin" placeholder="Min">
+            <input type="number" class="salary-input" id="salMax" placeholder="Max">
+          </div>
+        </div>
+
+        <button class="apply-filter-btn" onclick="filterJobs()">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Qidirish
+        </button>
+        <button class="clear-filter-btn" onclick="clearFilters()">Filtrlarni tozalash</button>
+      </div>
+    </aside>
+
+    <!-- MAIN JOBS -->
+    <div class="jobs-main">
+      <div class="jobs-toolbar">
+        <p class="jobs-count-txt" id="jobsCount"></p>
+        <select class="sort-select" id="sortSelect" onchange="filterJobs()">
+          <option value="new">Yangi</option>
+          <option value="sal_h">Ish haqi: Yuqori</option>
+          <option value="sal_l">Ish haqi: Past</option>
+        </select>
+      </div>
+      <div class="jobs-list" id="jobsList"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-root"></div>
+<div id="modals-root"></div>
+
+<script src="lang.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+let currentPage = 1;
+const PER_PAGE = 6;
+
+function applyTranslations() {
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.t];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.ph];
+    if (v !== undefined) el.placeholder = v;
+  });
+  populateFilters();
+  filterJobs();
+}
+
+function populateFilters() {
+  const L = getLang();
+  const ff = document.getElementById('filterField');
+  const fc = document.getElementById('filterCity');
+  const ff0 = TRANSLATIONS[L].filter_all;
+  const fc0 = TRANSLATIONS[L].filter_city_all;
+
+  ff.innerHTML = `<option value="">${ff0}</option>` +
+    TRANSLATIONS[L].fields.map(f => `<option value="${f}">${f}</option>`).join('');
+  fc.innerHTML = `<option value="">${fc0}</option>` +
+    TRANSLATIONS[L].cities.map(c => `<option value="${c}">${c}</option>`).join('');
+
+  // Restore sort options
+  const ss = document.getElementById('sortSelect');
+  const sortLabels = {
+    uz:['Yangi','Ish haqi: Yuqori','Ish haqi: Past'],
+    ru:['Новые','Зарплата: Высокая','Зарплата: Низкая'],
+    en:['Newest','Salary: High','Salary: Low']
+  };
+  const sl = sortLabels[L];
+  ss.innerHTML = `<option value="new">${sl[0]}</option><option value="sal_h">${sl[1]}</option><option value="sal_l">${sl[2]}</option>`;
+}
+
+function getFilteredJobs() {
+  const q = (document.getElementById('jobSearch').value||'').toLowerCase();
+  const city = document.getElementById('filterCity').value;
+  const field = document.getElementById('filterField').value;
+  const type = document.getElementById('filterType').value;
+  const exp = document.getElementById('filterExp').value;
+  const salMin = parseInt(document.getElementById('salMin').value)||0;
+  const salMax = parseInt(document.getElementById('salMax').value)||99999;
+  const sort = document.getElementById('sortSelect').value;
+
+  let jobs = [...JOBS];
+  if (q) jobs = jobs.filter(j => jobTitle(j).toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.tags.some(t=>t.toLowerCase().includes(q)));
+  if (city) jobs = jobs.filter(j => jobCity(j).toLowerCase().includes(city.toLowerCase()));
+  if (field) jobs = jobs.filter(j => jobField(j).toLowerCase().includes(field.toLowerCase()));
+  if (type === 'full')   jobs = jobs.filter(j => j.type_en === 'Full-time');
+  if (type === 'part')   jobs = jobs.filter(j => j.type_en === 'Part-time');
+  if (type === 'remote') jobs = jobs.filter(j => j.type_en === 'Remote');
+  if (exp !== '') {
+    const minExp = parseInt(exp);
+    jobs = jobs.filter(j => j.exp >= minExp);
+  }
+  jobs = jobs.filter(j => {
+    const [lo,hi] = j.salary.replace('$','').split('–').map(s=>parseInt(s.replace(',','')));
+    return lo >= salMin && hi <= salMax+2000;
+  });
+  if (sort === 'sal_h') jobs.sort((a,b) => parseInt(b.salary.split('–')[1].replace(/[^0-9]/g,'')) - parseInt(a.salary.split('–')[1].replace(/[^0-9]/g,'')));
+  if (sort === 'sal_l') jobs.sort((a,b) => parseInt(a.salary.split('–')[0].replace(/[^0-9]/g,'')) - parseInt(b.salary.split('–')[0].replace(/[^0-9]/g,'')));
+  return jobs;
+}
+
+function filterJobs() {
+  currentPage = 1;
+  renderJobsList();
+}
+
+function clearFilters() {
+  document.getElementById('jobSearch').value = '';
+  document.getElementById('citySearch').value = '';
+  document.getElementById('filterField').value = '';
+  document.getElementById('filterCity').value = '';
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterExp').value = '';
+  document.getElementById('salMin').value = '';
+  document.getElementById('salMax').value = '';
+  filterJobs();
+}
+
+function renderJobsList() {
+  const L = getLang();
+  const filtered = getFilteredJobs();
+  const total = filtered.length;
+  const start = (currentPage-1)*PER_PAGE;
+  const page = filtered.slice(start, start+PER_PAGE);
+
+  const countLbl = TRANSLATIONS[L].showing;
+  document.getElementById('jobsCount').innerHTML = `<strong>${total}</strong> ${countLbl}`;
+
+  if (page.length === 0) {
+    const noResult = {uz:'Hech narsa topilmadi', ru:'Ничего не найдено', en:'No results found'};
+    document.getElementById('jobsList').innerHTML = `<div style="text-align:center;padding:60px 0;color:var(--gray);font-size:1rem;">${noResult[L]}</div>`;
+  } else {
+    document.getElementById('jobsList').innerHTML = page.map(job => `
+      <div class="job-card-h">
+        <div class="jch-logo ${job.logo_class}">${job.logo_icon}</div>
+        <div class="jch-body">
+          <div class="jch-title">${jobTitle(job)} ${badgeHTML(job.badge)}</div>
+          <div class="jch-meta">${job.company} · ${jobType(job)}</div>
+          <div class="jch-tags">${job.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="jch-right">
+          <span class="jch-salary">${job.salary}/oy</span>
+          <span class="jch-loc">
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            ${jobCity(job)}
+          </span>
+          <button class="apply-btn" onclick="applyJob(this)" data-t="apply_btn">${TRANSLATIONS[L].apply_btn}</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // Pagination
+  const pages = Math.ceil(total/PER_PAGE);
+  let pg = '';
+  for(let i=1;i<=Math.min(pages,7);i++) {
+    pg += `<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  if (pages > 7) pg += `<button class="page-btn" style="cursor:default;">...</button>`;
+  document.getElementById('pagination').innerHTML = pg;
+}
+
+function goPage(n) { currentPage = n; renderJobsList(); window.scrollTo({top:300,behavior:'smooth'}); }
+
+// Read URL params
+const params = new URLSearchParams(location.search);
+if (params.get('q')) document.getElementById('jobSearch').value = params.get('q');
+if (params.get('city')) document.getElementById('citySearch').value = params.get('city');
+
+document.getElementById('topbar-root').innerHTML = renderTopbar();
+document.getElementById('nav-root').innerHTML = renderNav('jobs');
+document.getElementById('footer-root').innerHTML = renderFooter();
+document.getElementById('modals-root').innerHTML = renderModals();
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLang(); applyTranslations();
+});
+</script>
+</body>
+</html>

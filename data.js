@@ -1,0 +1,392 @@
+// ═══════════════════════════════════════════
+//   TIRIKCHILIK.COM — Jobs & Companies Data
+// ═══════════════════════════════════════════
+
+const JOBS = [
+  {
+    id: 1,
+    title_uz: "SMM Menejer",
+    title_ru: "SMM Менеджер",
+    title_en: "SMM Manager",
+    company: "Medialine Uz",
+    logo_class: "logo-blue",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>`,
+    salary: "$800–$1,200",
+    field_uz: "Marketing",
+    field_ru: "Маркетинг",
+    field_en: "Marketing",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+    tags: ["Instagram","Telegram","Kontent","Analitika"],
+    badge: "new",
+    exp: 1,
+    desc_uz: "Instagram, Telegram kanallarini boshqarish. Kunlik kontent rejasi tuzish, grafik va video materiallar yaratish, auditoriya tahlili.",
+    desc_ru: "Управление Instagram и Telegram каналами. Составление ежедневного контент-плана, создание графических и видео материалов, анализ аудитории.",
+    desc_en: "Managing Instagram and Telegram channels. Creating daily content plans, designing graphics and videos, audience analysis.",
+    posted: "2 kun oldin",
+  },
+  {
+    id: 2,
+    title_uz: "Bosh Hisobchi",
+    title_ru: "Главный Бухгалтер",
+    title_en: "Chief Accountant",
+    company: "FinCore Group",
+    logo_class: "logo-purple",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+    salary: "$600–$900",
+    field_uz: "Moliya",
+    field_ru: "Финансы",
+    field_en: "Finance",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Samarqand",
+    city_ru: "Самарканд",
+    city_en: "Samarkand",
+    tags: ["1C 8.3","IFRS","Soliq","Ish haqi"],
+    badge: "hot",
+    exp: 3,
+    desc_uz: "Kompaniya moliyaviy hisobotlarini yuritish, soliq deklaratsiyalari, ish haqi hisob-kitobi, 1C 8.3 dasturida ishlash tajribasi talab qilinadi.",
+    desc_ru: "Ведение финансовой отчётности компании, налоговые декларации, расчёт заработной платы. Требуется опыт работы в 1C 8.3.",
+    desc_en: "Maintaining company financial records, tax declarations, payroll calculations. Experience with 1C 8.3 required.",
+    posted: "1 kun oldin",
+  },
+  {
+    id: 3,
+    title_uz: "Backend Dasturchi",
+    title_ru: "Backend Разработчик",
+    title_en: "Backend Developer",
+    company: "Uzinfocom",
+    logo_class: "logo-green",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    salary: "$2,000–$3,500",
+    field_uz: "IT",
+    field_ru: "IT",
+    field_en: "IT",
+    type_uz: "Masofaviy",
+    type_ru: "Удалённо",
+    type_en: "Remote",
+    city_uz: "Toshkent / Masofaviy",
+    city_ru: "Ташкент / Удалённо",
+    city_en: "Tashkent / Remote",
+    tags: ["Python","Django","PostgreSQL","Docker"],
+    badge: "new",
+    exp: 3,
+    desc_uz: "Django/DRF yordamida REST API yaratish, PostgreSQL ma'lumotlar bazasi, Docker konteynerizatsiya. Microservices arxitekturasi tajribasi afzallik.",
+    desc_ru: "Разработка REST API на Django/DRF, PostgreSQL, Docker. Опыт с микросервисной архитектурой приветствуется.",
+    desc_en: "Building REST APIs with Django/DRF, PostgreSQL, Docker containerization. Microservices architecture experience is a plus.",
+    posted: "Bugun",
+  },
+  {
+    id: 4,
+    title_uz: "Qurilish Muhandisi",
+    title_ru: "Инженер-строитель",
+    title_en: "Construction Engineer",
+    company: "Qurilish Invest LLC",
+    logo_class: "logo-orange",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-5h6v5"/></svg>`,
+    salary: "$900–$1,500",
+    field_uz: "Qurilish",
+    field_ru: "Строительство",
+    field_en: "Construction",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+    tags: ["AutoCAD","Revit","BIM","Smeta"],
+    badge: "urgent",
+    exp: 3,
+    desc_uz: "Qurilish loyihalarini texnik nazorat qilish, loyiha hujjatlarini tayyorlash, AutoCAD va Revit dasturlarida ishlash. BIM tajribasi afzallik.",
+    desc_ru: "Технический надзор за строительными проектами, подготовка проектной документации, работа в AutoCAD и Revit. Опыт BIM приветствуется.",
+    desc_en: "Technical supervision of construction projects, preparing project documentation, AutoCAD and Revit. BIM experience is a plus.",
+    posted: "3 kun oldin",
+  },
+  {
+    id: 5,
+    title_uz: "Terapevt Shifokor",
+    title_ru: "Врач-терапевт",
+    title_en: "General Practitioner",
+    company: "Shifa Medical Center",
+    logo_class: "logo-red",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+    salary: "$500–$800",
+    field_uz: "Tibbiyot",
+    field_ru: "Медицина",
+    field_en: "Healthcare",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Namangan",
+    city_ru: "Наманган",
+    city_en: "Namangan",
+    tags: ["Klinik tajriba","Terapiya","UZI","Davolash"],
+    badge: null,
+    exp: 1,
+    desc_uz: "Bemorlarni qabul qilish, tashxis qo'yish va davolash. Oliy tibbiy ma'lumot va kamida 1 yil klinik tajriba talab qilinadi.",
+    desc_ru: "Приём, диагностика и лечение пациентов. Требуется высшее медицинское образование и опыт работы не менее 1 года.",
+    desc_en: "Patient consultation, diagnosis and treatment. Higher medical education and minimum 1 year clinical experience required.",
+    posted: "5 kun oldin",
+  },
+  {
+    id: 6,
+    title_uz: "UI/UX Dizayner",
+    title_ru: "UI/UX Дизайнер",
+    title_en: "UI/UX Designer",
+    company: "Click Technologies",
+    logo_class: "logo-yellow",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+    salary: "$700–$1,100",
+    field_uz: "IT",
+    field_ru: "IT",
+    field_en: "IT",
+    type_uz: "Masofaviy",
+    type_ru: "Удалённо",
+    type_en: "Remote",
+    city_uz: "Toshkent / Masofaviy",
+    city_ru: "Ташкент / Удалённо",
+    city_en: "Tashkent / Remote",
+    tags: ["Figma","Prototyp","Adobe XD","Usability"],
+    badge: null,
+    exp: 1,
+    desc_uz: "Mobil va web ilova interfeyslari dizayni. Figma'da prototiplash, usability testing o'tkazish, dizayn tizimlarini yaratish.",
+    desc_ru: "Дизайн интерфейсов мобильных и веб-приложений. Прототипирование в Figma, юзабилити-тестирование, создание дизайн-систем.",
+    desc_en: "Designing interfaces for mobile and web applications. Figma prototyping, usability testing, building design systems.",
+    posted: "2 kun oldin",
+  },
+  {
+    id: 7,
+    title_uz: "Savdo Menejeri",
+    title_ru: "Менеджер по Продажам",
+    title_en: "Sales Manager",
+    company: "HUMO Processing",
+    logo_class: "logo-blue",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/><path d="M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-10 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>`,
+    salary: "$600–$1,000",
+    field_uz: "Savdo",
+    field_ru: "Продажи",
+    field_en: "Sales",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+    tags: ["B2B","CRM","Muzokaralar","Hisobot"],
+    badge: "new",
+    exp: 1,
+    desc_uz: "Korporativ mijozlar bilan ishlash, B2B savdo, CRM tizimida mijozlar bazasini yuritish, oylik hisobotlar tayyorlash.",
+    desc_ru: "Работа с корпоративными клиентами, B2B продажи, ведение клиентской базы в CRM, подготовка ежемесячных отчётов.",
+    desc_en: "Working with corporate clients, B2B sales, managing client database in CRM, preparing monthly reports.",
+    posted: "Bugun",
+  },
+  {
+    id: 8,
+    title_uz: "Frontend Dasturchi",
+    title_ru: "Frontend Разработчик",
+    title_en: "Frontend Developer",
+    company: "Beeline Uzbekistan",
+    logo_class: "logo-orange",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>`,
+    salary: "$1,500–$2,500",
+    field_uz: "IT",
+    field_ru: "IT",
+    field_en: "IT",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+    tags: ["React","TypeScript","Next.js","Tailwind"],
+    badge: "hot",
+    exp: 3,
+    desc_uz: "React/Next.js asosida zamonaviy web ilovalar yaratish. TypeScript, REST API integratsiya, performance optimizatsiya.",
+    desc_ru: "Разработка современных веб-приложений на React/Next.js. TypeScript, интеграция REST API, оптимизация производительности.",
+    desc_en: "Building modern web applications with React/Next.js. TypeScript, REST API integration, performance optimization.",
+    posted: "1 kun oldin",
+  },
+  {
+    id: 9,
+    title_uz: "HR Mutaxassis",
+    title_ru: "HR Специалист",
+    title_en: "HR Specialist",
+    company: "Artel Electronics",
+    logo_class: "logo-green",
+    logo_icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    salary: "$500–$750",
+    field_uz: "HR",
+    field_ru: "HR",
+    field_en: "HR",
+    type_uz: "To'liq kun",
+    type_ru: "Полный день",
+    type_en: "Full-time",
+    city_uz: "Andijon",
+    city_ru: "Андижан",
+    city_en: "Andijan",
+    tags: ["Recruitment","Onboarding","1C ZUP","Intervyu"],
+    badge: null,
+    exp: 1,
+    desc_uz: "Xodimlarni tanlash va ishga qabul qilish, onboarding jarayonini tashkil etish, 1C ZUP da ish yuritish.",
+    desc_ru: "Подбор и найм сотрудников, организация онбординга, работа в 1C ЗУП.",
+    desc_en: "Employee recruitment and hiring, onboarding organization, 1C ZUP management.",
+    posted: "4 kun oldin",
+  },
+];
+
+const COMPANIES = [
+  {
+    id: 1,
+    name: "Kapitalbank",
+    sector_uz: "Moliya · Bank xizmatlari",
+    sector_ru: "Финансы · Банковские услуги",
+    sector_en: "Finance · Banking Services",
+    logo_class: "logo-green",
+    logo_icon: `<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M3 10L12 3l9 7"/><line x1="12" y1="10" x2="12" y2="21"/></svg>`,
+    desc_uz: "O'zbekistonning yetakchi xususiy banki. 150+ filial, 4,000+ xodim. Raqamli bank innovatsiyalari bo'yicha lider.",
+    desc_ru: "Ведущий частный банк Узбекистана. 150+ филиалов, 4000+ сотрудников. Лидер в области цифровых банковских инноваций.",
+    desc_en: "Uzbekistan's leading private bank. 150+ branches, 4,000+ employees. Leader in digital banking innovations.",
+    jobs: 24,
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+  },
+  {
+    id: 2,
+    name: "Payme",
+    sector_uz: "Fintech · To'lov tizimlari",
+    sector_ru: "Финтех · Платёжные системы",
+    sector_en: "Fintech · Payment Systems",
+    logo_class: "logo-blue",
+    logo_icon: `<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+    desc_uz: "O'zbekistonning eng katta to'lov platformasi. 10M+ foydalanuvchi. Mobil dastur va internet-to'lovlar bo'yicha yetakchi.",
+    desc_ru: "Крупнейшая платёжная платформа Узбекистана. 10M+ пользователей. Лидер по мобильным и интернет-платежам.",
+    desc_en: "Uzbekistan's largest payment platform. 10M+ users. Leader in mobile and internet payments.",
+    jobs: 18,
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+  },
+  {
+    id: 3,
+    name: "Artel Electronics",
+    sector_uz: "Ishlab chiqarish · Elektronika",
+    sector_ru: "Производство · Электроника",
+    sector_en: "Manufacturing · Electronics",
+    logo_class: "logo-orange",
+    logo_icon: `<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+    desc_uz: "O'zbekistonda eng yirik maishiy texnika ishlab chiqaruvchisi. 5,000+ xodim, 20+ ta mahsulot liniyasi.",
+    desc_ru: "Крупнейший производитель бытовой техники в Узбекистане. 5000+ сотрудников, 20+ линеек продуктов.",
+    desc_en: "Uzbekistan's largest home appliance manufacturer. 5,000+ employees, 20+ product lines.",
+    jobs: 37,
+    city_uz: "Andijon",
+    city_ru: "Андижан",
+    city_en: "Andijan",
+  },
+  {
+    id: 4,
+    name: "Beeline Uzbekistan",
+    sector_uz: "Telekommunikatsiya",
+    sector_ru: "Телекоммуникации",
+    sector_en: "Telecommunications",
+    logo_class: "logo-yellow",
+    logo_icon: `<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 6c0 0 4-2 11-2s11 2 11 2"/><path d="M5 10c0 0 3-1 7-1s7 1 7 1"/><path d="M9 14c0 0 1-0.5 3-0.5s3 0.5 3 0.5"/><circle cx="12" cy="18" r="1"/></svg>`,
+    desc_uz: "O'zbekistonning yetakchi mobil operatori. 9M+ abonent, 4G/5G tarmoq. Digital xizmatlar va ilovalar bo'yicha kuchli jamoa.",
+    desc_ru: "Ведущий мобильный оператор Узбекистана. 9M+ абонентов, сеть 4G/5G. Сильная команда по цифровым сервисам.",
+    desc_en: "Uzbekistan's leading mobile operator. 9M+ subscribers, 4G/5G network. Strong digital services team.",
+    jobs: 22,
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+  },
+  {
+    id: 5,
+    name: "Uzinfocom",
+    sector_uz: "IT · Davlat texnologiyalari",
+    sector_ru: "IT · Государственные технологии",
+    sector_en: "IT · Government Technology",
+    logo_class: "logo-purple",
+    logo_icon: `<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    desc_uz: "O'zbekiston hukumati IT infratuzilmasining asosiy operatori. e-Government, raqamlashtirish loyihalari.",
+    desc_ru: "Главный оператор IT-инфраструктуры правительства Узбекистана. Проекты e-Government и цифровизации.",
+    desc_en: "Primary IT infrastructure operator for the Uzbekistan government. e-Government and digitalization projects.",
+    jobs: 31,
+    city_uz: "Toshkent",
+    city_ru: "Ташкент",
+    city_en: "Tashkent",
+  },
+  {
+    id: 6,
+    name: "UzAuto Motors",
+    sector_uz: "Avtomobil sanoati",
+    sector_ru: "Автомобильная промышленность",
+    sector_en: "Automotive Industry",
+    logo_class: "logo-red",
+    logo_icon: `<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5a2 2 0 0 1-2 2h-2"/><circle cx="9" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>`,
+    desc_uz: "O'zbekiston avtomobil sanoatining yetakchisi. Yillik 300,000+ avtomobil ishlab chiqaradi. Chevrolet, Tracker brend vakili.",
+    desc_ru: "Лидер автомобильной промышленности Узбекистана. Ежегодный выпуск 300 000+ автомобилей. Официальный представитель Chevrolet.",
+    desc_en: "Uzbekistan's automotive industry leader. Annual production of 300,000+ vehicles. Official Chevrolet brand representative.",
+    jobs: 45,
+    city_uz: "Asaka, Andijon",
+    city_ru: "Асака, Андижан",
+    city_en: "Asaka, Andijan",
+  },
+];
+
+// Helper: get job field by language
+function jobTitle(job)   { return job[`title_${getLang()}`] || job.title_uz; }
+function jobCity(job)    { return job[`city_${getLang()}`]  || job.city_uz; }
+function jobType(job)    { return job[`type_${getLang()}`]  || job.type_uz; }
+function jobField(job)   { return job[`field_${getLang()}`] || job.field_uz; }
+function jobDesc(job)    { return job[`desc_${getLang()}`]  || job.desc_uz; }
+function coSector(co)    { return co[`sector_${getLang()}`] || co.sector_uz; }
+function coDesc(co)      { return co[`desc_${getLang()}`]   || co.desc_uz; }
+function coCity(co)      { return co[`city_${getLang()}`]   || co.city_uz; }
+
+function badgeHTML(badge) {
+  if (!badge) return '';
+  if (badge === 'new')    return `<span class="badge-new" data-t="badge_new"></span>`;
+  if (badge === 'hot')    return `<span class="badge-hot" data-t="badge_hot"></span>`;
+  if (badge === 'urgent') return `<span class="badge-urgent" data-t="badge_urgent"></span>`;
+  return '';
+}
+
+function renderJobCard(job) {
+  return `
+  <div class="job-card anim">
+    <div class="jc-top">
+      <div class="co-logo ${job.logo_class}">${job.logo_icon}</div>
+      <span class="salary-tag">${job.salary}/oy</span>
+    </div>
+    <div class="jc-title">${jobTitle(job)} ${badgeHTML(job.badge)}</div>
+    <div class="jc-company">${job.company} · ${jobType(job)}</div>
+    <div class="jc-tags">${job.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div>
+    <div class="jc-foot">
+      <span class="jc-loc"><span class="loc-dot"></span>${jobCity(job)}</span>
+      <button class="apply-btn" onclick="applyJob(this)" data-t="apply_btn"></button>
+    </div>
+  </div>`;
+}
+
+function renderCompanyCard(co) {
+  return `
+  <div class="co-card">
+    <div class="co-head">
+      <div class="co-avatar ${co.logo_class}">${co.logo_icon}</div>
+      <div>
+        <div class="co-name">${co.name}</div>
+        <div class="co-sector">${coSector(co)}</div>
+      </div>
+    </div>
+    <div class="co-desc">${coDesc(co)}</div>
+    <div class="co-foot">
+      <span class="co-jobs-count">${ICONS.briefcase} ${co.jobs} <span data-t="open_jobs"></span></span>
+      <span class="co-location">${ICONS.pin} ${coCity(co)}</span>
+    </div>
+  </div>`;
+}

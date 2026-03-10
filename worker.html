@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishchi — Tirikchilik.com</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.worker-hero { padding:72px 0 56px; position:relative; z-index:1; }
+.steps-sec { padding:56px 0; position:relative; z-index:1; }
+.cv-sec { padding:56px 0; position:relative; z-index:1; }
+.cv-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.tips-list { display:flex; flex-direction:column; gap:12px; }
+.job-alerts { background:var(--card); border:1px solid rgba(16,185,129,0.2); border-radius:18px; padding:28px; margin-top:24px; }
+.alert-title { font-family:'Sora',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.alert-title svg { color:var(--emerald); }
+.alert-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.alert-input { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:9px; padding:10px 13px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%; transition:border-color 0.2s; }
+.alert-input:focus { border-color:rgba(16,185,129,0.35); }
+.alert-input::placeholder { color:rgba(255,255,255,0.25); }
+.alert-btn { width:100%; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); color:var(--emerald); font-family:'Sora',sans-serif; font-weight:700; font-size:0.85rem; padding:11px; border-radius:10px; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+.alert-btn:hover { background:var(--emerald); color:var(--navy); }
+.popular-searches { padding:56px 0; position:relative; z-index:1; }
+.ps-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.ps-tag { display:flex; align-items:center; gap:8px; padding:10px 18px; background:var(--card); border:1px solid var(--border); border-radius:999px; font-size:0.85rem; cursor:pointer; transition:all 0.2s; text-decoration:none; color:var(--white); }
+.ps-tag:hover { border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.07); }
+.ps-tag svg { color:var(--emerald); }
+.ps-tag .cnt { font-size:0.72rem; color:var(--gray); margin-left:2px; }
+@media(max-width:768px){
+  .cv-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="topbar-root"></div>
+<div id="nav-root"></div>
+
+<!-- HERO -->
+<section class="worker-hero">
+  <div class="container">
+    <div class="hero-badge" data-t="worker_badge"></div>
+    <h1 class="hero-title anim" style="max-width:700px;">
+      <span data-t="worker_title1"></span> <span class="acc" data-t="worker_title2"></span>
+    </h1>
+    <p class="hero-sub anim anim-1" style="max-width:520px;" data-t="worker_sub"></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;" class="anim anim-2">
+      <button class="btn-yellow" onclick="document.getElementById('cvForm').scrollIntoView({behavior:'smooth'})">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span data-t="cta_btn"></span>
+      </button>
+      <button class="btn-ghost" onclick="location.href='jobs.html'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span id="browseJobsLbl"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STEPS -->
+<section class="steps-sec">
+  <div class="container">
+    <p class="sec-tag">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span id="stepsTag"></span>
+    </p>
+    <h2 class="sec-title" id="stepsTitle" style="margin-bottom:32px;"></h2>
+    <div class="steps-row" id="stepsGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CV FORM -->
+<section class="cv-sec" id="cvForm">
+  <div class="container">
+    <div class="cv-grid">
+      <div>
+        <p class="sec-tag">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-t="cv_tag"></span>
+        </p>
+        <h2 class="sec-title" data-t="cv_title" style="margin-bottom:8px;"></h2>
+        <p style="color:rgba(255,255,255,0.45);font-size:0.88rem;margin-bottom:24px;" data-t="cv_sub"></p>
+
+        <div class="form-card">
+          <div class="form-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span data-t="form_personal"></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-t="lbl_name"></label>
+              <input type="text" id="cvName" data-ph="ph_name">
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_surname"></label>
+              <input type="text" id="cvSur" data-ph="ph_surname">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-t="lbl_phone"></label>
+              <input type="tel" id="cvPhone" data-ph="ph_phone">
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_email"></label>
+              <input type="email" id="cvEmail" data-ph="ph_email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-t="lbl_field"></label>
+              <select id="cvField"></select>
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_city"></label>
+              <select id="cvCity"></select>
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label data-t="lbl_skills"></label>
+              <textarea id="cvSkills" rows="3" data-ph="ph_skills"></textarea>
+            </div>
+          </div>
+
+          <!-- Upload zone -->
+          <div class="upload-zone" onclick="triggerUpload()" id="uploadZone">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p><strong data-t="upload_cv"></strong></p>
+            <p style="font-size:0.75rem;margin-top:4px;" data-t="upload_sub"></p>
+          </div>
+          <input type="file" id="cvFile" accept=".pdf,.docx" style="display:none" onchange="handleFile(event)">
+
+          <button class="submit-btn" onclick="saveCV()">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-t="save_btn"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: TIPS + JOB ALERTS -->
+      <div>
+        <p class="sec-tag">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-t="tips_tag"></span>
+        </p>
+        <h2 class="sec-title" data-t="tips_title" style="margin-bottom:20px;"></h2>
+        <div class="tips-list" id="tipsList"></div>
+
+        <!-- Job Alerts -->
+        <div class="job-alerts">
+          <div class="alert-title">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="alertTitle"></span>
+          </div>
+          <div class="alert-row">
+            <input type="text" class="alert-input" id="alertJob" placeholder="Python, Marketing...">
+            <select class="alert-input" id="alertCity"></select>
+          </div>
+          <input type="email" class="alert-input" style="margin-bottom:12px;" id="alertEmail" placeholder="email@gmail.com">
+          <button class="alert-btn" onclick="subscribeAlert()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="alertBtnLbl"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POPULAR SEARCHES -->
+<section class="popular-searches">
+  <div class="container">
+    <p class="sec-tag">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span id="popTag"></span>
+    </p>
+    <h2 class="sec-title" id="popTitle"></h2>
+    <div class="ps-tags" id="popTags"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="sec">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-content">
+        <p class="cta-eyebrow">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span data-t="cos_tag"></span>
+        </p>
+        <h2 class="cta-title" id="jobsCTA"></h2>
+        <p class="cta-desc" id="jobsCTADesc"></p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-yellow" onclick="location.href='jobs.html'">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span id="jobsCTABtn"></span>
+        </button>
+        <p class="cta-note" id="jobsCTANote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<div id="modals-root"></div>
+
+<script src="lang.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const TIPS_ICONS = [ICONS.camera, ICONS.star, ICONS.bell, ICONS.refresh, ICONS.clock];
+
+const STEP_ICONS = [
+  `<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  `<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+  `<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`,
+  `<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+];
+
+const POP_DATA = [
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, label:{uz:'Python Developer',ru:'Python Разработчик',en:'Python Developer'}, cnt:'3,200+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, label:{uz:'Savdo menejeri',ru:'Менеджер по продажам',en:'Sales Manager'}, cnt:'1,800+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, label:{uz:'Hisobchi',ru:'Бухгалтер',en:'Accountant'}, cnt:'1,400+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`, label:{uz:'Shifokor',ru:'Врач',en:'Doctor'}, cnt:'820+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`, label:{uz:'SMM Menejer',ru:'SMM Менеджер',en:'SMM Manager'}, cnt:'980+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M5 20V8l7-5 7 5v12"/></svg>`, label:{uz:'Muhandis',ru:'Инженер',en:'Engineer'}, cnt:'1,600+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`, label:{uz:'UI/UX Dizayner',ru:'UI/UX Дизайнер',en:'UI/UX Designer'}, cnt:'640+' },
+  { icon:`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`, label:{uz:'HR Mutaxassis',ru:'HR Специалист',en:'HR Specialist'}, cnt:'450+' },
+];
+
+function applyTranslations() {
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.t];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(el => {
+    const v = TRANSLATIONS[getLang()][el.dataset.ph];
+    if (v !== undefined) el.placeholder = v;
+  });
+  const L = getLang();
+  const T = TRANSLATIONS[L];
+  // Selects
+  document.getElementById('cvField').innerHTML = T.fields.map(f=>`<option>${f}</option>`).join('');
+  document.getElementById('cvCity').innerHTML  = T.cities.map(c=>`<option>${c}</option>`).join('');
+  document.getElementById('alertCity').innerHTML = `<option value="">${T.filter_city_all}</option>` + T.cities.map(c=>`<option>${c}</option>`).join('');
+
+  renderSteps();
+  renderTips();
+  renderPopular();
+  renderAlertSection();
+  renderCTA();
+  renderBrowseBtn();
+}
+
+function renderBrowseBtn() {
+  const labels = {uz:'Vakansiyalarni Ko\'rish', ru:'Смотреть Вакансии', en:'Browse Jobs'};
+  document.getElementById('browseJobsLbl').textContent = labels[getLang()];
+}
+
+function renderSteps() {
+  const L = getLang();
+  const T = TRANSLATIONS[L];
+  const stepTags = {uz:'Qanday ishlaydi', ru:'Как это работает', en:'How it works'};
+  const stepTitles = {uz:'Ishga Kirish Yo\'li', ru:'Путь к Трудоустройству', en:'Your Path to Employment'};
+  document.getElementById('stepsTag').textContent = stepTags[L];
+  document.getElementById('stepsTitle').textContent = stepTitles[L];
+  const steps = [
+    {t:T.step1_t, d:T.step1_d},
+    {t:T.step2_t, d:T.step2_d},
+    {t:T.step3_t, d:T.step3_d},
+    {t:T.step4_t, d:T.step4_d},
+  ];
+  document.getElementById('stepsGrid').innerHTML = steps.map((s,i)=>`
+    <div class="step-card">
+      <div class="step-num">0${i+1}</div>
+      <div class="step-icon-wrap">${STEP_ICONS[i]}</div>
+      <div class="step-title">${s.t}</div>
+      <div class="step-desc">${s.d}</div>
+    </div>`).join('');
+}
+
+function renderTips() {
+  const L = getLang();
+  const tips = TRANSLATIONS[L].tips;
+  document.getElementById('tipsList').innerHTML = tips.map((tip,i)=>`
+    <div class="feat-item">
+      <div class="feat-icon-wrap">${TIPS_ICONS[i]}</div>
+      <div>
+        <div class="feat-title">${tip[0]}</div>
+        <div class="feat-desc">${tip[1]}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderAlertSection() {
+  const labels = {uz:'Ish Bildirishnomasi',ru:'Уведомления о Вакансиях',en:'Job Alerts'};
+  const btnLabels = {uz:"Bildirishnomani Yoqish",ru:"Включить Уведомления",en:"Enable Alerts"};
+  const L = getLang();
+  document.getElementById('alertTitle').textContent = labels[L];
+  document.getElementById('alertBtnLbl').textContent = btnLabels[L];
+}
+
+function renderPopular() {
+  const L = getLang();
+  const popTags = {uz:'Mashhur Qidiruvlar', ru:'Популярные Запросы', en:'Popular Searches'};
+  const popTitles = {uz:'Ko\'p Qidirilayotgan Kasblar', ru:'Самые Востребованные Профессии', en:'Most Searched Roles'};
+  document.getElementById('popTag').textContent = popTags[L];
+  document.getElementById('popTitle').textContent = popTitles[L];
+  document.getElementById('popTags').innerHTML = POP_DATA.map(p=>`
+    <a href="jobs.html?q=${encodeURIComponent(p.label[L])}" class="ps-tag">
+      ${p.icon} ${p.label[L]} <span class="cnt">${p.cnt}</span>
+    </a>`).join('');
+}
+
+function renderCTA() {
+  const L = getLang();
+  const d = {
+    uz:{title:'Vakansiyalar Sizni Kutmoqda', desc:"O'zbekistondagi 14,200+ faol vakansiyalar orasidan o'zingizga mos ishni toping.", btn:'Barcha Vakansiyalar', note:"14,200+ vakansiya · Bepul · Har kuni yangilanadi"},
+    ru:{title:'Вакансии Ждут Вас', desc:'Найдите подходящую работу среди 14 200+ актуальных вакансий в Узбекистане.', btn:'Все Вакансии', note:'14 200+ вакансий · Бесплатно · Обновляется ежедневно'},
+    en:{title:'Vacancies Are Waiting For You', desc:'Find the right job from 14,200+ active vacancies across Uzbekistan.', btn:'All Vacancies', note:'14,200+ jobs · Free · Updated daily'},
+  };
+  const curr = d[L];
+  document.getElementById('jobsCTA').textContent = curr.title;
+  document.getElementById('jobsCTADesc').textContent = curr.desc;
+  document.getElementById('jobsCTABtn').textContent = curr.btn;
+  document.getElementById('jobsCTANote').textContent = curr.note;
+}
+
+function triggerUpload() {
+  document.getElementById('cvFile').click();
+}
+function handleFile(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const zone = document.getElementById('uploadZone');
+  zone.innerHTML = `
+    <svg width="28" height="28" fill="none" stroke="var(--emerald)" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <p><strong style="color:var(--emerald);">${f.name}</strong></p>
+    <p style="font-size:0.75rem;margin-top:4px;">${(f.size/1024).toFixed(0)} KB</p>`;
+  zone.style.borderColor = 'var(--emerald)';
+  zone.style.background = 'rgba(16,185,129,0.05)';
+}
+
+function saveCV() {
+  const name = document.getElementById('cvName').value.trim();
+  if (!name) { document.getElementById('cvName').focus(); return; }
+  showToast(t('toast_saved'));
+}
+
+function subscribeAlert() {
+  const email = document.getElementById('alertEmail').value.trim();
+  if (!email) { document.getElementById('alertEmail').focus(); return; }
+  showToast(t('toast_saved'));
+  document.getElementById('alertEmail').value = '';
+}
+
+document.getElementById('topbar-root').innerHTML = renderTopbar();
+document.getElementById('nav-root').innerHTML = renderNav('worker');
+document.getElementById('footer-root').innerHTML = renderFooter();
+document.getElementById('modals-root').innerHTML = renderModals();
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLang(); applyTranslations();
+});
+</script>
+</body>
+</html>
